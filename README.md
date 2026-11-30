@@ -73,6 +73,7 @@ NhomX_ChuDe01_TichHopDuLieu/
     ├── report/                       # Tệp báo cáo hoàn chỉnh (.docx và .pdf)
     ├── slides/                       # Slide thuyết trình (.pptx)
     └── ai_tools.md                   # Tổng hợp ngắn gọn công cụ AI nhóm đã sử dụng
+```
 
 ## 3. Sản phẩm nộp và vị trí tương ứng
 
