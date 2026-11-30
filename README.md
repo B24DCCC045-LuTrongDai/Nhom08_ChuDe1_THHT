@@ -10,14 +10,18 @@ Giảng viên: TS. Nguyễn Huy Trung
 | C: _(họ tên)_ | Báo cáo và Lý thuyết | `docs/`, `README.md` |
 
 # BÀI TẬP LỚN: NHẬP MÔN TÍCH HỢP HỆ THỐNG
-**Chủ đề 01:** Tích hợp dữ liệu giữa các hệ thống độc lập nhằm khắc phục Data Silos
+**Chủ đề 01:** Tích hợp dữ liệu giữa các hệ thống độc lập nhằm khắc phục Data Silos  
+**Giảng viên hướng dẫn:** TS. Nguyễn Huy Trung
+
+---
 
 ## 1. Phân công thành viên
+
 | Thành viên | Họ và tên | Mã sinh viên | Vai trò | Thư mục chính | Sản phẩm chính |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| **A** | ... | ... | Hệ thống & Demo | `academic_app/`, `lms_app/`, `data/` | Hai ứng dụng có API và CSDL SQLite riêng, dữ liệu giả lập |
-| **B** | ... | ... | Đồng bộ & Kiểm thử | `sync_service/`, `tests/`, `scripts/` | Chương trình đồng bộ, log, kịch bản kiểm thử, bằng chứng |
-| **C** | ... | ... | Báo cáo & Lý thuyết | `docs/`, `README.md` | Báo cáo, sơ đồ kiến trúc/luồng dữ liệu, slide, hướng dẫn chạy lại |
+| **A** | _(điền họ tên)_ | _(điền MSV)_ | Hệ thống & Demo | `academic_app/`, `lms_app/`, `data/` | Hai ứng dụng Flask có API và 2 CSDL MySQL riêng, dữ liệu giả lập |
+| **B** | _(điền họ tên)_ | _(điền MSV)_ | Đồng bộ & Kiểm thử | `sync_service/`, `tests/`, `scripts/` | Chương trình đồng bộ, log, script tiện ích, kịch bản & bằng chứng kiểm thử |
+| **C** | _(điền họ tên)_ | _(điền MSV)_ | Báo cáo & Lý thuyết | `docs/`, `README.md` | Báo cáo, sơ đồ kiến trúc & luồng dữ liệu, slide, hướng dẫn chạy lại |
 
 ---
 
@@ -25,9 +29,10 @@ Giảng viên: TS. Nguyễn Huy Trung
 
 ```text
 NhomX_ChuDe01_TichHopDuLieu/
-├── README.md                         # [C] Tài liệu hướng dẫn cài đặt, quy ước nhóm & hợp đồng API
-├── requirements.txt                  # [A] Danh sách thư viện Python dùng chung (Flask, requests, pytest...)
-├── .gitignore                        # Loại trừ file .db, __pycache__, môi trường ảo khi push lên Git
+├── README.md                         # [C] Hướng dẫn cài đặt, quy ước kỹ thuật & hợp đồng API
+├── requirements.txt                  # [A] Danh sách thư viện Python (Flask, PyMySQL, python-dotenv, requests, pytest)
+├── .env.example                      # [A] Tệp cấu hình mẫu kết nối MySQL và cổng dịch vụ
+├── .gitignore                        # Loại trừ .env, __pycache__, môi trường ảo và file .log thực tế
 │
 ├── data/                             # [A] Dữ liệu giả lập đầu vào (>= 10 sinh viên)
 │   ├── academic_seed.csv             # Dữ liệu gốc phía Academic
@@ -36,16 +41,16 @@ NhomX_ChuDe01_TichHopDuLieu/
 │
 ├── academic_app/                     # [A] Hệ thống nguồn Academic (cổng 5001)
 │   ├── app.py                        # REST API cung cấp & cập nhật thông tin sinh viên
-│   ├── database.py                   # Quản lý kết nối tới academic.db
+│   ├── database.py                   # Quản lý kết nối tới MySQL database academic_db
 │   └── init_db.py                    # Tạo bảng students và nạp dữ liệu từ data/academic_seed.csv
 │
 ├── lms_app/                          # [A] Hệ thống đích LMS (cổng 5002)
 │   ├── app.py                        # REST API nhận đồng bộ thông tin định danh sinh viên
-│   ├── database.py                   # Quản lý kết nối tới lms.db
+│   ├── database.py                   # Quản lý kết nối tới MySQL database lms_db
 │   └── init_db.py                    # Tạo bảng lms_users và nạp dữ liệu từ data/lms_seed.csv
 │
 ├── sync_service/                     # [B] Dịch vụ trung gian đồng bộ Academic -> LMS
-│   ├── config.py                     # Cấu hình URL hai hệ thống, timeout, số lần retry tối đa
+│   ├── config.py                     # Đọc cấu hình URL hai hệ thống, timeout, số lần retry tối đa
 │   ├── validators.py                 # Kiểm tra hợp lệ student_id, full_name, định dạng email
 │   ├── sync.py                       # Lõi đồng bộ, gán run_id, xử lý lỗi và xuất báo cáo lượt chạy
 │   └── logs/                         # Thư mục lưu tệp log đồng bộ thực tế
@@ -54,14 +59,14 @@ NhomX_ChuDe01_TichHopDuLieu/
 ├── scripts/                          # [B & A] Các script tiện ích khởi chạy và reset demo
 │   ├── run_all.bat                   # [A] Khởi động đồng thời Academic và LMS trên Windows
 │   ├── run_all.sh                    # [A] Khởi động đồng thời Academic và LMS trên Linux/macOS
-│   ├── reset_data.py                 # [B] Đưa 2 CSDL SQLite về trạng thái ban đầu từ data/*.csv
+│   ├── reset_data.py                 # [B] Đưa 2 CSDL MySQL về trạng thái ban đầu từ data/*.csv
 │   └── show_state.py                 # [B] In bảng đối chiếu dữ liệu Academic và LMS cạnh nhau
 │
 ├── tests/                            # [B] Kịch bản, mã kiểm thử và bằng chứng thực nghiệm
 │   ├── scenarios.md                  # Mô tả chi tiết 5 kịch bản kiểm thử & kết quả thực tế
-│   ├── test_sync.py                  # Kiểm thử tự động các kịch bản chính
+│   ├── test_sync.py                  # Kiểm thử tự động các kịch bản chính bằng pytest
 │   ├── postman/
-│   │   └── collection.json           # Bộ request Postman (200, 400, 404) cho cả hai API
+│   │   └── collection.json           # Bộ request Postman (200, 201, 400, 404) cho cả hai API
 │   └── evidence/                     # Ảnh chụp màn hình, output và log theo 4 nhóm kịch bản
 │       ├── 01_sync_happy_path/       # Kịch bản 1 & 2: Đổi email, đồng bộ lệch & thêm mới
 │       ├── 02_lms_unavailable/       # Kịch bản 3: Tắt LMS -> retry -> FAILED -> bật lại -> SUCCESS
@@ -69,7 +74,7 @@ NhomX_ChuDe01_TichHopDuLieu/
 │       └── 04_no_change_skipped/     # Kịch bản 5: Chạy lại khi không đổi dữ liệu -> SKIPPED
 │
 └── docs/                             # [C] Báo cáo, sơ đồ thiết kế và slide bảo vệ
-    ├── diagrams/                     # File nguồn và ảnh xuất sơ đồ kiến trúc, luồng dữ liệu
+    ├── diagrams/                     # File nguồn (draw.io/Mermaid) và ảnh xuất sơ đồ kiến trúc, luồng dữ liệu
     ├── report/                       # Tệp báo cáo hoàn chỉnh (.docx và .pdf)
     ├── slides/                       # Slide thuyết trình (.pptx)
     └── ai_tools.md                   # Tổng hợp ngắn gọn công cụ AI nhóm đã sử dụng
