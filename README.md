@@ -19,7 +19,7 @@ Giảng viên: TS. Nguyễn Huy Trung
 
 | Thành viên | Họ và tên | Mã sinh viên | Vai trò | Thư mục chính | Sản phẩm chính |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| **A** | _(điền họ tên)_ | _(điền MSV)_ | Hệ thống & Demo | `academic_app/`, `lms_app/`, `data/` | Hai ứng dụng Flask có API và 2 CSDL MySQL riêng, dữ liệu giả lập |
+| **A** | _Lữ Trọng Đại_ | _B24DCCC045_ | Hệ thống & Demo | `academic_app/`, `lms_app/`, `data/` | Hai ứng dụng Flask có API và 2 CSDL MySQL riêng, dữ liệu giả lập |
 | **B** | _(điền họ tên)_ | _(điền MSV)_ | Đồng bộ & Kiểm thử | `sync_service/`, `tests/`, `scripts/` | Chương trình đồng bộ, log, script tiện ích, kịch bản & bằng chứng kiểm thử |
 | **C** | _(điền họ tên)_ | _(điền MSV)_ | Báo cáo & Lý thuyết | `docs/`, `README.md` | Báo cáo, sơ đồ kiến trúc & luồng dữ liệu, slide, hướng dẫn chạy lại |
 
