@@ -5,9 +5,9 @@ Giảng viên: TS. Nguyễn Huy Trung
 
 | Thành viên | Vai trò | Thư mục phụ trách chính |
 |---|---|---|
-| A: _(họ tên)_ | Hệ thống và Demo | `academic_app/`, `lms_app/`, `data/` |
-| B: _(họ tên)_ | Đồng bộ và Kiểm thử | `sync_service/`, `tests/`, `scripts/` |
-| C: _(họ tên)_ | Báo cáo và Lý thuyết | `docs/`, `README.md` |
+| A: _Lữ Trọng Đại_ | Hệ thống và Demo | `academic_app/`, `lms_app/`, `data/` |
+| B: _Nguyễn Văn Khoát_ | Đồng bộ và Kiểm thử | `sync_service/`, `tests/`, `scripts/` |
+| C: _Phạm Đức Duy_ | Báo cáo và Lý thuyết | `docs/`, `README.md` |
 
 # BÀI TẬP LỚN: NHẬP MÔN TÍCH HỢP HỆ THỐNG
 **Chủ đề 01:** Tích hợp dữ liệu giữa các hệ thống độc lập nhằm khắc phục Data Silos  
@@ -20,8 +20,8 @@ Giảng viên: TS. Nguyễn Huy Trung
 | Thành viên | Họ và tên | Mã sinh viên | Vai trò | Thư mục chính | Sản phẩm chính |
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **A** | _Lữ Trọng Đại_ | _B24DCCC045_ | Hệ thống & Demo | `academic_app/`, `lms_app/`, `data/` | Hai ứng dụng Flask có API và 2 CSDL MySQL riêng, dữ liệu giả lập |
-| **B** | _(điền họ tên)_ | _(điền MSV)_ | Đồng bộ & Kiểm thử | `sync_service/`, `tests/`, `scripts/` | Chương trình đồng bộ, log, script tiện ích, kịch bản & bằng chứng kiểm thử |
-| **C** | _(điền họ tên)_ | _(điền MSV)_ | Báo cáo & Lý thuyết | `docs/`, `README.md` | Báo cáo, sơ đồ kiến trúc & luồng dữ liệu, slide, hướng dẫn chạy lại |
+| **B** | _Nguyễn Văn Khoát_ | _B24DCCC166_ | Đồng bộ & Kiểm thử | `sync_service/`, `tests/`, `scripts/` | Chương trình đồng bộ, log, script tiện ích, kịch bản & bằng chứng kiểm thử |
+| **C** | _Phạm Đức Duy_ | _B24DCCC096_ | Báo cáo & Lý thuyết | `docs/`, `README.md` | Báo cáo, sơ đồ kiến trúc & luồng dữ liệu, slide, hướng dẫn chạy lại |
 
 ---
 
