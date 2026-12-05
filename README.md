@@ -62,21 +62,9 @@ NhomX_ChuDe01_TichHopDuLieu/
 │   ├── reset_data.py                 # [B] Đưa 2 CSDL MySQL về trạng thái ban đầu từ data/*.csv
 │   └── show_state.py                 # [B] In bảng đối chiếu dữ liệu Academic và LMS cạnh nhau
 │
-├── tests/                            # [B] Kịch bản, mã kiểm thử và bằng chứng thực nghiệm
-│   ├── scenarios.md                  # Mô tả chi tiết 5 kịch bản kiểm thử & kết quả thực tế
-│   ├── test_sync.py                  # Kiểm thử tự động các kịch bản chính bằng pytest
-│   ├── postman/
-│   │   └── collection.json           # Bộ request Postman (200, 201, 400, 404) cho cả hai API
-│   └── evidence/                     # Ảnh chụp màn hình, output và log theo 4 nhóm kịch bản
-│       ├── 01_sync_happy_path/       # Kịch bản 1 & 2: Đổi email, đồng bộ lệch & thêm mới
-│       ├── 02_lms_unavailable/       # Kịch bản 3: Tắt LMS -> retry -> FAILED -> bật lại -> SUCCESS
-│       ├── 03_invalid_data/          # Kịch bản 4: Email sai định dạng/thiếu mã SV -> REJECTED
-│       └── 04_no_change_skipped/     # Kịch bản 5: Chạy lại khi không đổi dữ liệu -> SKIPPED
-│
-└── docs/                             # [C] Báo cáo, sơ đồ thiết kế và slide bảo vệ
-    ├── diagrams/                     # File nguồn (draw.io/Mermaid) và ảnh xuất sơ đồ kiến trúc, luồng dữ liệu
+└── docs/                             # [C] Báo cáo, sơ đồ thiết kế
+    ├── diagrams/                     # File nguồn (draw.io/Mermaid) và ảnh xuất sơ đồ kiến trúc, luồng dữ 
     ├── report/                       # Tệp báo cáo hoàn chỉnh (.docx và .pdf)
-    ├── slides/                       # Slide thuyết trình (.pptx)
     └── ai_tools.md                   # Tổng hợp ngắn gọn công cụ AI nhóm đã sử dụng
 ```
 
