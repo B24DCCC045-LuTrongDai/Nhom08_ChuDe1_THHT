@@ -5,6 +5,5 @@ venv/
 .env
 .idea/
 .pytest_cache/
-sync_service/logs/*.log
 .DS_Store
 Thumbs.db
