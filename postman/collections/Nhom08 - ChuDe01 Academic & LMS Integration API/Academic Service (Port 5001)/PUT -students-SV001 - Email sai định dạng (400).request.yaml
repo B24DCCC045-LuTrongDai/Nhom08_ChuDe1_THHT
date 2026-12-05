@@ -1,0 +1,23 @@
+$kind: http-request
+name: PUT /students/SV001 - Email sai định dạng (400)
+url: "{{academic_base_url}}/students/SV001"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "email-khong-hop-le"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 400', function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test('Response contains error message', function () {
+          pm.expect(pm.response.json()).to.have.property('error');
+      });
+    language: text/javascript
+order: 5000

@@ -1,0 +1,15 @@
+$kind: http-request
+name: GET /students/SV001 - Lấy thông tin sinh viên trên LMS (200)
+url: "{{lms_base_url}}/students/SV001"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test('LMS user includes learning fields', function () {
+          pm.expect(pm.response.json()).to.have.all.keys('student_id', 'full_name', 'email', 'class_name', 'last_login', 'course_count');
+      });
+    language: text/javascript
+order: 1000

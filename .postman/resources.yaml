@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 0686a031-397d-483b-8e6e-67b104084764
+
+localResources:
+  collections:
+    - ../tests/postman/Nhom08 - ChuDe01 Academic & LMS Integration API
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/Nhom08 - ChuDe01 Academic & LMS Integration API: a0a3a81b-7371-4674-85ce-0ccb19de1636

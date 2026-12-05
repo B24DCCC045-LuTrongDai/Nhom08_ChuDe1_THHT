@@ -1,0 +1,27 @@
+$kind: http-request
+name: PUT /students/SV002 - Đồng bộ 3 trường định danh (200)
+url: "{{lms_base_url}}/students/SV002"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "full_name": "Tran Thi Binh",
+      "email": "binh.tt.new@edu.vn",
+      "class_name": "D24CQCN01"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test('Learning data preserved after PUT', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.email).to.eql('binh.tt.new@edu.vn');
+          pm.expect(jsonData.course_count).to.eql(4);
+      });
+    language: text/javascript
+order: 5000

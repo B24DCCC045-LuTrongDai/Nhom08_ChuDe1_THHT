@@ -1,0 +1,582 @@
+{
+	"info": {
+		"_postman_id": "a8c9d710-0801-4a7b-9f12-202612050001",
+		"name": "Nhom08 - ChuDe01 Academic & LMS Integration API",
+		"description": "Postman Collection v2.1 kiểm thử đầy đủ hợp đồng API của Academic (5001) và LMS (5002), bao gồm các trường hợp thành công (200, 201), dữ liệu không hợp lệ (400) và không tìm thấy (404).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "academic_base_url",
+			"value": "http://127.0.0.1:5001",
+			"type": "string"
+		},
+		{
+			"key": "lms_base_url",
+			"value": "http://127.0.0.1:5002",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Academic Service (Port 5001)",
+			"description": "Các endpoint đọc và cập nhật thông tin định danh gốc của sinh viên trên academic_db.",
+			"item": [
+				{
+					"name": "GET /students - Lấy danh sách sinh viên (200)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test('Response is an array of students', function () {",
+									"    var data = pm.response.json();",
+									"    pm.expect(data).to.be.an('array');",
+									"    if (data.length > 0) {",
+									"        pm.expect(data[0]).to.have.all.keys('student_id', 'full_name', 'email', 'phone', 'class_name', 'updated_at');",
+									"    }",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{academic_base_url}}/students",
+							"host": [
+								"{{academic_base_url}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET /students/SV001 - Lấy chi tiết 1 sinh viên (200)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test('Returned student_id is SV001', function () {",
+									"    pm.expect(pm.response.json().student_id).to.eql('SV001');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{academic_base_url}}/students/SV001",
+							"host": [
+								"{{academic_base_url}}"
+							],
+							"path": [
+								"students",
+								"SV001"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET /students/SV999 - Không tìm thấy sinh viên (404)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 404', function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"pm.test('Response contains error field', function () {",
+									"    pm.expect(pm.response.json()).to.have.property('error');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{academic_base_url}}/students/SV999",
+							"host": [
+								"{{academic_base_url}}"
+							],
+							"path": [
+								"students",
+								"SV999"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT /students/SV001 - Đổi email hợp lệ (200)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test('Email updated to an.nv.2026@edu.vn', function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.email).to.eql('an.nv.2026@edu.vn');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"an.nv.2026@edu.vn\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{academic_base_url}}/students/SV001",
+							"host": [
+								"{{academic_base_url}}"
+							],
+							"path": [
+								"students",
+								"SV001"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT /students/SV001 - Email sai định dạng (400)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 400', function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"pm.test('Response contains error message', function () {",
+									"    pm.expect(pm.response.json()).to.have.property('error');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"email-khong-hop-le\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{academic_base_url}}/students/SV001",
+							"host": [
+								"{{academic_base_url}}"
+							],
+							"path": [
+								"students",
+								"SV001"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT /students/SV999 - Cập nhật sinh viên không tồn tại (404)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 404', function () {",
+									"    pm.response.to.have.status(404);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"sv999@edu.vn\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{academic_base_url}}/students/SV999",
+							"host": [
+								"{{academic_base_url}}"
+							],
+							"path": [
+								"students",
+								"SV999"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "LMS Service (Port 5002)",
+			"description": "Các endpoint nhận đồng bộ thông tin định danh trên lms_db (giữ nguyên last_login và course_count).",
+			"item": [
+				{
+					"name": "GET /students/SV001 - Lấy thông tin sinh viên trên LMS (200)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test('LMS user includes learning fields', function () {",
+									"    pm.expect(pm.response.json()).to.have.all.keys('student_id', 'full_name', 'email', 'class_name', 'last_login', 'course_count');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{lms_base_url}}/students/SV001",
+							"host": [
+								"{{lms_base_url}}"
+							],
+							"path": [
+								"students",
+								"SV001"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET /students/SV012 - Chưa có trên LMS trước khi đồng bộ (404)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 404 when run right after reset_data', function () {",
+									"    pm.response.to.have.status(404);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{lms_base_url}}/students/SV012",
+							"host": [
+								"{{lms_base_url}}"
+							],
+							"path": [
+								"students",
+								"SV012"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST /students - Thêm mới sinh viên SV012 lên LMS (201)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 201', function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"pm.test('Default learning fields initialized', function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.student_id).to.eql('SV012');",
+									"    pm.expect(jsonData.course_count).to.eql(0);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"student_id\": \"SV012\",\n  \"full_name\": \"Ly Thanh Thao\",\n  \"email\": \"thao.lt@edu.vn\",\n  \"class_name\": \"D24CQCN04\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{lms_base_url}}/students",
+							"host": [
+								"{{lms_base_url}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST /students - Thiếu trường bắt buộc / sai email (400)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 400', function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"pm.test('Error returned for invalid payload', function () {",
+									"    pm.expect(pm.response.json()).to.have.property('error');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"student_id\": \"SV998\",\n  \"full_name\": \"\",\n  \"email\": \"sai-dinh-dang\",\n  \"class_name\": \"D24CQCN01\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{lms_base_url}}/students",
+							"host": [
+								"{{lms_base_url}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT /students/SV002 - Đồng bộ 3 trường định danh (200)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test('Learning data preserved after PUT', function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.email).to.eql('binh.tt.new@edu.vn');",
+									"    pm.expect(jsonData.course_count).to.eql(4);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"full_name\": \"Tran Thi Binh\",\n  \"email\": \"binh.tt.new@edu.vn\",\n  \"class_name\": \"D24CQCN01\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{lms_base_url}}/students/SV002",
+							"host": [
+								"{{lms_base_url}}"
+							],
+							"path": [
+								"students",
+								"SV002"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT /students/SV002 - Email sai định dạng (400)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 400', function () {",
+									"    pm.response.to.have.status(400);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"binh-invalid\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{lms_base_url}}/students/SV002",
+							"host": [
+								"{{lms_base_url}}"
+							],
+							"path": [
+								"students",
+								"SV002"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT /students/SV999 - Sinh viên không tồn tại trên LMS (404)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 404', function () {",
+									"    pm.response.to.have.status(404);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"full_name\": \"Khong Ton Tai\",\n  \"email\": \"none@edu.vn\",\n  \"class_name\": \"D24CQCN01\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{lms_base_url}}/students/SV999",
+							"host": [
+								"{{lms_base_url}}"
+							],
+							"path": [
+								"students",
+								"SV999"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

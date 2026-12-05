@@ -1,0 +1,28 @@
+$kind: http-request
+name: POST /students - Thêm mới sinh viên SV012 lên LMS (201)
+url: "{{lms_base_url}}/students"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "student_id": "SV012",
+      "full_name": "Ly Thanh Thao",
+      "email": "thao.lt@edu.vn",
+      "class_name": "D24CQCN04"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201', function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test('Default learning fields initialized', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.student_id).to.eql('SV012');
+          pm.expect(jsonData.course_count).to.eql(0);
+      });
+    language: text/javascript
+order: 3000

@@ -1,0 +1,26 @@
+$kind: http-request
+name: POST /students - Thiếu trường bắt buộc / sai email (400)
+url: "{{lms_base_url}}/students"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "student_id": "SV998",
+      "full_name": "",
+      "email": "sai-dinh-dang",
+      "class_name": "D24CQCN01"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 400', function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test('Error returned for invalid payload', function () {
+          pm.expect(pm.response.json()).to.have.property('error');
+      });
+    language: text/javascript
+order: 4000
