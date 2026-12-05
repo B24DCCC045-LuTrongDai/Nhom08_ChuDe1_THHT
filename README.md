@@ -36,7 +36,8 @@ khoat/ (Nhom08_ChuDe1_THHT)
 └── scripts/                   # [B & A] Các script tiện ích khởi chạy và reset demo
     ├── run_all.bat            # [A] Khởi động đồng thời Academic và LMS trên Windows
     ├── run_all.sh             # [A] Khởi động đồng thời Academic và LMS trên Linux/macOS
-    └── reset_data.py          # [B] Đưa 2 CSDL MySQL về trạng thái ban đầu từ data/*.csv
+    ├── reset_data.py          # [B] Đưa 2 CSDL MySQL về trạng thái ban đầu từ data/*.csv
+    └── show_state.py          # [B] Truy vấn và in bảng đối chiếu dữ liệu Academic <-> LMS trên console
 ```
 
 > **Ghi chú:** Các mục đánh dấu `[Local - .gitignore]` cùng các thư mục `__pycache__/` (bytecode Python sinh tự động khi chạy) và `.git/` là thành phần cục bộ trên máy, được loại trừ khỏi Git theo [.gitignore](.gitignore).
@@ -98,15 +99,18 @@ python academic_app/init_db.py
 python lms_app/init_db.py
 ```
 
-Cách 2 — Đưa nhanh cả hai CSDL về trạng thái ban đầu từ `data/academic_seed.csv` và `data/lms_seed.csv`:
+Cách 2 — Đưa nhanh cả hai CSDL về trạng thái ban đầu từ `data/academic_seed.csv` và `data/lms_seed.csv`, sau đó đối chiếu trạng thái:
 ```powershell
 python scripts/reset_data.py
+python scripts/show_state.py
 ```
 
+`show_state.py` truy vấn độc lập `academic_db.students` và `lms_db.lms_users`, in bảng đối chiếu cạnh nhau theo `student_id` và đánh dấu các trạng thái `MATCH`, `DIFF (...)`, `ONLY_ACADEMIC`, `ONLY_LMS`.
+
 Dữ liệu khởi tạo gồm **12 sinh viên (`SV001` – `SV012`)**:
-- 8 sinh viên khớp hoàn toàn (`SV001`, `SV003`, `SV004`, `SV006`, `SV007`, `SV008`, `SV010`, `SV011`).
-- 3 sinh viên lệch `email` giữa Academic và LMS (`SV002`, `SV005`, `SV009`).
-- 1 sinh viên mới chỉ có trên Academic (`SV012`).
+- 8 sinh viên khớp hoàn toàn (`SV001`, `SV003`, `SV004`, `SV006`, `SV007`, `SV008`, `SV010`, `SV011`) -> `MATCH`.
+- 3 sinh viên lệch `email` giữa Academic và LMS (`SV002`, `SV005`, `SV009`) -> `DIFF (email)`.
+- 1 sinh viên mới chỉ có trên Academic (`SV012`) -> `ONLY_ACADEMIC`.
 
 ### 2.5. Khởi động dịch vụ và chạy đồng bộ
 1. Khởi động đồng thời Academic (`5001`) và LMS (`5002`):
