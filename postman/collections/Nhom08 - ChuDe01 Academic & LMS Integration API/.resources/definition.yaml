@@ -1,5 +1,0 @@
-$kind: collection
-description: Postman Collection v2.1 kiểm thử đầy đủ hợp đồng API của Academic (5001) và LMS (5002), bao gồm các trường hợp thành công (200, 201), dữ liệu không hợp lệ (400) và không tìm thấy (404).
-variables:
-  academic_base_url: http://127.0.0.1:5001
-  lms_base_url: http://127.0.0.1:5002

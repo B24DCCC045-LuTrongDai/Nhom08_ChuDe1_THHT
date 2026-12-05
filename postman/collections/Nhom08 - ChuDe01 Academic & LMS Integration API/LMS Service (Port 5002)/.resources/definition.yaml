@@ -1,3 +1,0 @@
-$kind: collection
-description: Các endpoint nhận đồng bộ thông tin định danh trên lms_db (giữ nguyên last_login và course_count).
-order: 2000
