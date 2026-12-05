@@ -1,17 +1,7 @@
-# Bài tập lớn: Nhập môn Tích hợp hệ thống
-## Chủ đề 01: Tích hợp dữ liệu giữa các hệ thống độc lập nhằm khắc phục Data Silos
-
-Giảng viên: TS. Nguyễn Huy Trung
-
-| Thành viên | Vai trò | Thư mục phụ trách chính |
-|---|---|---|
-| A: _Lữ Trọng Đại_ | Hệ thống và Demo | `academic_app/`, `lms_app/`, `data/` |
-| B: _Nguyễn Văn Khoát_ | Đồng bộ và Kiểm thử | `sync_service/`, `tests/`, `scripts/` |
-| C: _Phạm Đức Duy_ | Báo cáo và Lý thuyết | `docs/`, `README.md` |
-
 # BÀI TẬP LỚN: NHẬP MÔN TÍCH HỢP HỆ THỐNG
 **Chủ đề 01:** Tích hợp dữ liệu giữa các hệ thống độc lập nhằm khắc phục Data Silos  
-**Giảng viên hướng dẫn:** TS. Nguyễn Huy Trung
+**Giảng viên hướng dẫn:** TS. Nguyễn Huy Trung  
+**Dự án:** Tích hợp dữ liệu một chiều từ hệ thống nguồn **Academic** (`academic_db`) sang hệ thống đích **LMS** (`lms_db`) thông qua RESTful API, bảo toàn dữ liệu học tập phía LMS và ghi nhận nhật ký chi tiết theo từng lượt chạy.
 
 ---
 
@@ -19,25 +9,26 @@ Giảng viên: TS. Nguyễn Huy Trung
 
 | Thành viên | Họ và tên | Mã sinh viên | Vai trò | Thư mục chính | Sản phẩm chính |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| **A** | _Lữ Trọng Đại_ | _B24DCCC045_ | Hệ thống & Demo | `academic_app/`, `lms_app/`, `data/` | Hai ứng dụng Flask có API và 2 CSDL MySQL riêng, dữ liệu giả lập |
-| **B** | _Nguyễn Văn Khoát_ | _B24DCCC166_ | Đồng bộ & Kiểm thử | `sync_service/`, `tests/`, `scripts/` | Chương trình đồng bộ, log, script tiện ích, kịch bản & bằng chứng kiểm thử |
-| **C** | _Phạm Đức Duy_ | _B24DCCC096_ | Báo cáo & Lý thuyết | `docs/`, `README.md` | Báo cáo, sơ đồ kiến trúc & luồng dữ liệu, slide, hướng dẫn chạy lại |
+| **A** | Lữ Trọng Đại | B24DCCC045 | Hệ thống & Demo | `academic_app/`, `lms_app/`, `data/` | Hai ứng dụng Flask có REST API và 2 CSDL MySQL độc lập, dữ liệu giả lập |
+| **B** | Nguyễn Văn Khoát | B24DCCC166 | Đồng bộ & Kiểm thử | `sync_service/`, `scripts/` | Chương trình đồng bộ, log, script tiện ích, kịch bản & bằng chứng kiểm thử |
+| **C** | Phạm Đức Duy | B24DCCC096 | Báo cáo & Lý thuyết | `docs/`, `README.md` | Báo cáo, sơ đồ kiến trúc & luồng dữ liệu, slide, hướng dẫn chạy lại |
 
 ---
 
 ## 2. Cấu trúc thư mục dự án
 
 ```text
-NhomX_ChuDe01_TichHopDuLieu/
+Nhom08_ChuDe1_THHT/
 ├── README.md                         # [C] Hướng dẫn cài đặt, quy ước kỹ thuật & hợp đồng API
 ├── requirements.txt                  # [A] Danh sách thư viện Python (Flask, PyMySQL, python-dotenv, requests, pytest)
-├── .env.example                      # [A] Tệp cấu hình mẫu kết nối MySQL và cổng dịch vụ
-├── .gitignore                        # Loại trừ .env, __pycache__, môi trường ảo và file .log thực tế
+├── .env.example                      # [A] Tệp cấu hình mẫu kết nối MySQL, cổng dịch vụ & tham số đồng bộ
+├── .env                              # [Local - .gitignore] Tệp cấu hình thực tế trên máy
+├── .gitignore                        # Loại trừ .env, __pycache__, venv/ và các tệp .log thực tế
 │
-├── data/                             # [A] Dữ liệu giả lập đầu vào (>= 10 sinh viên)
+├── data/                             # [A] Dữ liệu giả lập đầu vào (12 sinh viên: SV001 - SV012)
 │   ├── academic_seed.csv             # Dữ liệu gốc phía Academic
-│   ├── lms_seed.csv                  # Dữ liệu ban đầu phía LMS (cố ý lệch email & thiếu 1 SV)
-│   └── seed_notes.md                 # Ghi chú chi tiết các bản ghi cố ý lệch để B và C viết kịch bản
+│   ├── lms_seed.csv                  # Dữ liệu ban đầu phía LMS (cố ý lệch email 3 SV & thiếu SV012)
+│   └── seed_notes.md                 # Ghi chú chi tiết các bản ghi cố ý lệch để viết kịch bản kiểm thử
 │
 ├── academic_app/                     # [A] Hệ thống nguồn Academic (cổng 5001)
 │   ├── app.py                        # REST API cung cấp & cập nhật thông tin sinh viên
@@ -45,7 +36,7 @@ NhomX_ChuDe01_TichHopDuLieu/
 │   └── init_db.py                    # Tạo bảng students và nạp dữ liệu từ data/academic_seed.csv
 │
 ├── lms_app/                          # [A] Hệ thống đích LMS (cổng 5002)
-│   ├── app.py                        # REST API nhận đồng bộ thông tin định danh sinh viên
+│   ├── app.py                        # REST API tra cứu, thêm mới & nhận đồng bộ thông tin định danh
 │   ├── database.py                   # Quản lý kết nối tới MySQL database lms_db
 │   └── init_db.py                    # Tạo bảng lms_users và nạp dữ liệu từ data/lms_seed.csv
 │
@@ -53,87 +44,200 @@ NhomX_ChuDe01_TichHopDuLieu/
 │   ├── config.py                     # Đọc cấu hình URL hai hệ thống, timeout, số lần retry tối đa
 │   ├── validators.py                 # Kiểm tra hợp lệ student_id, full_name, định dạng email
 │   ├── sync.py                       # Lõi đồng bộ, gán run_id, xử lý lỗi và xuất báo cáo lượt chạy
-│   └── logs/                         # Thư mục lưu tệp log đồng bộ thực tế
-│       └── .gitkeep
+│   └── logs/                         # Thư mục lưu tệp log đồng bộ thực tế (sync_<run_id>.log)
 │
-├── scripts/                          # [B & A] Các script tiện ích khởi chạy và reset demo
-│   ├── run_all.bat                   # [A] Khởi động đồng thời Academic và LMS trên Windows
-│   ├── run_all.sh                    # [A] Khởi động đồng thời Academic và LMS trên Linux/macOS
+├── scripts/                          # [B & A] Các script tiện ích khởi chạy, reset và đối chiếu dữ liệu
+│   ├── run_all.bat                   # [A] Khởi động đồng thời Academic (5001) và LMS (5002) trên Windows
+│   ├── run_all.sh                    # [A] Khởi động đồng thời Academic (5001) và LMS (5002) trên Linux/macOS
 │   ├── reset_data.py                 # [B] Đưa 2 CSDL MySQL về trạng thái ban đầu từ data/*.csv
-│   └── show_state.py                 # [B] In bảng đối chiếu dữ liệu Academic và LMS cạnh nhau
+│   └── show_state.py                 # [B] Truy vấn và in bảng đối chiếu dữ liệu Academic <-> LMS trên console
 │
-└── docs/                             # [C] Báo cáo, sơ đồ thiết kế
-    ├── diagrams/                     # File nguồn (draw.io/Mermaid) và ảnh xuất sơ đồ kiến trúc, luồng dữ 
+└── docs/                             # [C] Báo cáo, sơ đồ thiết kế & tài liệu AI
+    ├── diagrams/                     # File nguồn (draw.io/Mermaid) và ảnh xuất sơ đồ kiến trúc, luồng dữ liệu
     ├── report/                       # Tệp báo cáo hoàn chỉnh (.docx và .pdf)
     └── ai_tools.md                   # Tổng hợp ngắn gọn công cụ AI nhóm đã sử dụng
 ```
 
+---
+
 ## 3. Sản phẩm nộp và vị trí tương ứng
 
-| Yêu cầu của đề | Nằm ở đâu |
-|---|---|
-| Báo cáo (bài toán, kiến thức, kiến trúc, luồng dữ liệu) | `docs/report/`, `docs/diagrams/` |
-| Mã nguồn, tệp cấu hình, dữ liệu giả lập | `academic_app/`, `lms_app/`, `sync_service/`, `data/` |
-| Hướng dẫn cài đặt và chạy lại demo | Mục 4 của README này |
-| Bằng chứng kiểm thử và nhận xét kết quả | `tests/`, phần kết quả trong báo cáo |
-| Nêu công cụ AI đã dùng | `docs/ai_tools.md` |
+| Yêu cầu của đề bài | Vị trí trong dự án |
+| :--- | :--- |
+| Báo cáo (mô tả bài toán, cơ sở lý thuyết, kiến trúc, luồng dữ liệu) | `docs/report/`, `docs/diagrams/` |
+| Mã nguồn, tệp cấu hình, dữ liệu giả lập | `academic_app/`, `lms_app/`, `sync_service/`, `data/`, `.env.example` |
+| Hướng dẫn cài đặt và chạy lại demo | Mục 4 của `README.md` này |
+| Bằng chứng kiểm thử và nhận xét kết quả | phần kết quả trong báo cáo |
+| Nêu ngắn gọn các công cụ AI đã sử dụng | `docs/ai_tools.md` |
+
+---
 
 ## 4. Hướng dẫn cài đặt và chạy lại demo
 
-> _(B và A cập nhật khi code xong; mọi người chạy thử theo đúng các bước này trên máy sạch trước khi nộp)_
+### 4.1. Yêu cầu môi trường
+- **Python:** 3.10+ (khuyến nghị Python 3.12).
+- **MySQL / MariaDB Server:** đang chạy (mặc định `localhost:3306`, có thể bật qua XAMPP Control Panel hoặc MySQL Server độc lập).
+- **Thư viện Python** (khai báo trong `requirements.txt`): `Flask==3.0.3`, `PyMySQL==1.1.1`, `python-dotenv==1.0.1`, `requests==2.32.3`, `pytest==8.3.3`.
 
-```bash
-# 1. Cài thư viện
+### 4.2. Cài đặt môi trường ảo và thư viện
+**Trên Windows (PowerShell / CMD):**
+```powershell
 python -m venv venv
-venv\Scripts\activate          # Linux/macOS: source venv/bin/activate
+venv\Scripts\activate
 pip install -r requirements.txt
+```
 
-# 2. Khởi tạo dữ liệu
+**Trên Linux / macOS:**
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 4.3. Cấu hình biến môi trường (`.env`)
+Sao chép tệp `.env.example` thành `.env` ở thư mục gốc dự án và điền thông số kết nối MySQL trên máy (nếu dùng XAMPP không mật khẩu thì để trống `DB_PASSWORD=`):
+
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=
+ACADEMIC_DB=academic_db
+LMS_DB=lms_db
+ACADEMIC_PORT=5001
+LMS_PORT=5002
+```
+
+Ngoài các tham số kết nối cơ bản, `sync_service/config.py` hỗ trợ tùy chỉnh thêm các biến môi trường sau:
+
+| Biến môi trường | Giá trị mặc định | Mô tả |
+| :--- | :--- | :--- |
+| `ACADEMIC_BASE_URL` | `http://127.0.0.1:5001` | URL gốc dịch vụ Academic (ưu tiên hơn `ACADEMIC_HOST`/`ACADEMIC_PORT`) |
+| `LMS_BASE_URL` | `http://127.0.0.1:5002` | URL gốc dịch vụ LMS (ưu tiên hơn `LMS_HOST`/`LMS_PORT`) |
+| `REQUEST_TIMEOUT` | `5.0` | Thời gian chờ tối đa cho mỗi HTTP request (giây) |
+| `MAX_RETRIES` | `3` | Số lần thử tối đa khi gặp lỗi mạng, timeout hoặc HTTP `>= 500` |
+| `RETRY_BACKOFF` | `0.5` | Thời gian nghỉ giữa các lần thử lại (giây) |
+| `LOG_DIR` | `sync_service/logs` | Thư mục lưu tệp log đồng bộ |
+
+### 4.4. Quy trình chạy lại demo từ đầu
+```powershell
+# Bước 1: Tạo 2 CSDL độc lập (academic_db, lms_db) và nạp dữ liệu mẫu 12 sinh viên
 python scripts/reset_data.py
+# (Hoặc chạy riêng từng ứng dụng: python academic_app/init_db.py và python lms_app/init_db.py)
 
-# 3. Chạy 2 ứng dụng (Academic: cổng 5001, LMS: cổng 5002)
-scripts\run_all.bat            # Linux/macOS: bash scripts/run_all.sh
-
-# 4. Xem trạng thái trước đồng bộ
+# Bước 2: Xem trạng thái lệch dữ liệu trước khi đồng bộ
 python scripts/show_state.py
 
-# 5. Giả lập đổi email ở Academic (qua Postman hoặc curl), rồi chạy đồng bộ
+# Bước 3: Khởi động đồng thời 2 dịch vụ (Academic: cổng 5001, LMS: cổng 5002)
+scripts\run_all.bat            # Linux/macOS: bash scripts/run_all.sh
+
+# Bước 4: Mở terminal khác (đã bật venv) và chạy dịch vụ đồng bộ một chiều
 python sync_service/sync.py
 
-# 6. Xem trạng thái sau đồng bộ và log
+# Bước 5: Đối chiếu lại trạng thái dữ liệu sau khi đồng bộ
 python scripts/show_state.py
 ```
 
-## 5. Kịch bản kiểm thử
+*(Tùy chọn mô phỏng sự cố phía LMS khi kiểm thử ngoại lệ: đặt `LMS_SIMULATE_500=true` để giả lập lỗi HTTP 500 hoặc `LMS_DELAY_SECONDS=6` để giả lập phản hồi chậm gây timeout).*
 
-| # | Kịch bản | Kết quả mong đợi |
-|---|---|---|
-| 1 | Đổi email 1 sinh viên ở Academic, đồng bộ | LMS cập nhật đúng email, có log SUCCESS |
-| 2 | Đồng bộ toàn bộ 10+ sinh viên (có bản ghi lệch sẵn) | Chỉ bản ghi lệch được cập nhật |
-| 3 | Tắt LMS rồi đồng bộ | Log FAILED, không crash; bật lại và đồng bộ lại thành công |
-| 4 | Dữ liệu không hợp lệ (email sai định dạng, thiếu mã SV) | Bản ghi bị từ chối và ghi log, không ảnh hưởng bản ghi khác |
-| 5 | Chạy đồng bộ lần 2 liên tiếp | Không có thay đổi thừa |
+---
 
-Chi tiết và kết quả thực tế: `tests/scenarios.md`.
+## 5. Quy ước kỹ thuật đồng bộ & Kịch bản kiểm thử
 
-## 6. Quy ước làm việc chung (một nhánh `main`)
+### 5.1. Cơ chế đồng bộ của `sync_service`
+- **Khóa liên kết:** `student_id`.
+- **Phạm vi trường đồng bộ (`SYNC_FIELDS`):** chỉ đồng bộ một chiều 3 trường định danh `full_name`, `email`, `class_name` từ Academic sang LMS.
+  - Không gửi sang LMS các trường nội bộ của Academic (`phone`, `updated_at`).
+  - Không ghi đè dữ liệu hoạt động học tập thuộc quyền sở hữu của LMS (`last_login`, `course_count`).
+- **Kiểm tra hợp lệ (`sync_service/validators.py`):** kiểm tra `student_id` không rỗng, `full_name` không rỗng, `email` đúng định dạng chuẩn. Bản ghi vi phạm bị đánh dấu `REJECTED`, ghi log nguyên nhân và bỏ qua, không làm dừng lượt đồng bộ.
+- **Xử lý lỗi & Retry:** tự động thử lại tối đa `MAX_RETRIES` (3 lần) khi LMS ngừng hoạt động (`ConnectionError`), quá thời gian chờ (`Timeout`) hoặc trả lỗi HTTP `>= 500`. Hết số lần thử sẽ ghi `FAILED` và tiếp tục xử lý bản ghi kế tiếp.
+- **Định dạng log (`sync_service/logs/sync_<run_id>.log`):**
+  ```text
+  thời điểm | run_id | student_id | trường | giá trị cũ -> giá trị mới | trạng thái | thông báo
+  ```
+  - 4 trạng thái chuẩn: `SUCCESS`, `FAILED`, `SKIPPED`, `REJECTED`.
 
-- Chỉ sửa trong thư mục mình phụ trách. Cần sửa thư mục của người khác thì báo trước.
-- **Luôn `git pull --rebase` trước khi bắt đầu làm và trước khi `git push`.**
-- Commit nhỏ, thường xuyên, message rõ ràng, có tiền tố người làm, ví dụ: `[A] thêm API PUT sinh viên Academic`.
-- Không commit file `.db` và log chạy thực tế (đã có trong `.gitignore`). Dùng `reset_data.py` và `data/*.csv` để dựng lại dữ liệu.
-- File Word, ảnh, slide là file nhị phân, không sửa cùng lúc. Báo trong nhóm ai đang sửa file nào.
-- Thống nhất sớm: endpoint và định dạng JSON giữa Academic, LMS và `sync_service` (ghi vào mục 7).
+### 5.2. Danh sách 5 kịch bản kiểm thử
 
-## 7. Hợp đồng API (thống nhất giữa A và B)
+| # | Kịch bản kiểm thử | Kết quả mong đợi |
+| :---: | :--- | :--- |
+| 1 | Đổi email 1 sinh viên ở Academic (`PUT /students/<id>`), rồi chạy đồng bộ | LMS cập nhật đúng email mới, giữ nguyên `last_login` và `course_count`; log ghi `SUCCESS` |
+| 2 | Đồng bộ toàn bộ 12 sinh viên từ trạng thái khởi tạo (có 3 SV lệch email & `SV012` mới) | Cập nhật 3 SV lệch email (`PUT`), thêm mới `SV012` (`POST`), bỏ qua 8 SV đã khớp (`SKIPPED`) |
+| 3 | Tắt service LMS rồi chạy đồng bộ; sau đó bật lại LMS và đồng bộ lần nữa | Lần 1 retry đủ 3 lần rồi ghi `FAILED` (không crash); lần 2 đồng bộ bù thành công (`SUCCESS`) |
+| 4 | Dữ liệu không hợp lệ (email sai định dạng, thiếu `student_id` hoặc `full_name`) | Bản ghi lỗi bị từ chối (`REJECTED`) và ghi log; các bản ghi hợp lệ khác vẫn đồng bộ bình thường |
+| 5 | Chạy đồng bộ lần hai liên tiếp khi không có thay đổi nào ở Academic | Toàn bộ 12 bản ghi đều ở trạng thái `SKIPPED`, không tạo lệnh cập nhật thừa |
 
-> _(A điền khi chốt; B và C đọc từ đây)_
+Chi tiết các bước thực hiện, bảng đối chiếu dữ liệu và ảnh bằng chứng kiểm thử được trình bày đầy đủ trong báo cáo (`docs/report/`), kèm các tệp log chạy thực tế tại `sync_service/logs/`.
 
-| Hệ thống | Method | Endpoint | Mô tả |
-|---|---|---|---|
-| Academic | GET | `/students` | Danh sách sinh viên |
-| Academic | GET | `/students/<id>` | Chi tiết 1 sinh viên |
-| Academic | PUT | `/students/<id>` | Cập nhật (ví dụ đổi email) |
-| LMS | GET | `/students/<id>` | Chi tiết 1 sinh viên |
-| LMS | PUT | `/students/<id>` | Cập nhật từ sync_service |
-| LMS | POST | `/students` | Thêm mới nếu chưa có |
+---
+
+## 6. Hợp đồng API (API Contract)
+
+### 6.1. Academic Service (`http://127.0.0.1:5001`)
+
+| Phương thức | Endpoint | Mô tả | Mã phản hồi |
+| :---: | :--- | :--- | :--- |
+| `GET` | `/students` | Lấy danh sách toàn bộ sinh viên (`ORDER BY student_id`) | `200 OK` |
+| `GET` | `/students/<student_id>` | Lấy thông tin chi tiết 1 sinh viên theo mã | `200 OK`, `404 Not Found` |
+| `PUT` | `/students/<student_id>` | Cập nhật thông tin sinh viên (`full_name`, `email`, `phone`, `class_name`) | `200 OK`, `400 Bad Request`, `404 Not Found` |
+
+**Ví dụ JSON phần tử trả về từ `GET /students`:**
+```json
+{
+  "student_id": "SV002",
+  "full_name": "Tran Thi Binh",
+  "email": "binh.tt.new@edu.vn",
+  "phone": "0901000002",
+  "class_name": "D24CQCN01",
+  "updated_at": "2026-12-01 09:15:00"
+}
+```
+
+### 6.2. LMS Service (`http://127.0.0.1:5002`)
+
+| Phương thức | Endpoint | Mô tả | Mã phản hồi |
+| :---: | :--- | :--- | :--- |
+| `GET` | `/students/<student_id>` | Kiểm tra và lấy thông tin sinh viên trên LMS | `200 OK`, `404 Not Found`, `500` (giả lập) |
+| `POST` | `/students` | Tạo mới sinh viên chưa có trên LMS (`last_login=NULL`, `course_count=0`) | `201 Created`, `400 Bad Request`, `500` (giả lập) |
+| `PUT` | `/students/<student_id>` | Cập nhật 3 trường định danh (`full_name`, `email`, `class_name`) | `200 OK`, `400 Bad Request`, `404 Not Found`, `500` (giả lập) |
+
+**Payload JSON gửi khi tạo mới (`POST /students`):**
+```json
+{
+  "student_id": "SV012",
+  "full_name": "Ly Thanh Thao",
+  "email": "thao.lt@edu.vn",
+  "class_name": "D24CQCN04"
+}
+```
+
+**Payload JSON gửi khi cập nhật (`PUT /students/<student_id>`):**
+```json
+{
+  "full_name": "Tran Thi Binh",
+  "email": "binh.tt.new@edu.vn",
+  "class_name": "D24CQCN01"
+}
+```
+
+**Ví dụ JSON trả về từ `GET /students/<student_id>` (hoặc `POST`/`PUT` thành công):**
+```json
+{
+  "student_id": "SV002",
+  "full_name": "Tran Thi Binh",
+  "email": "binh.tt@edu.vn",
+  "class_name": "D24CQCN01",
+  "last_login": "2026-11-29 14:20:00",
+  "course_count": 4
+}
+```
+
+---
+
+## 7. Quy ước làm việc chung (một nhánh `main`)
+
+- Chỉ tạo và sửa tệp trong phạm vi thư mục mình phụ trách; trường hợp cần sửa thư mục của thành viên khác phải thông báo trước trên nhóm.
+- **Luôn chạy `git pull --rebase origin main` trước khi bắt đầu làm việc và trước khi `git push`.**
+- Chia nhỏ commit, đặt thông điệp rõ ràng kèm tiền tố người thực hiện, ví dụ: `[A] them API PUT sinh vien Academic`.
+- Tuyệt đối không commit tệp `.env` (chứa cấu hình/mật khẩu cục bộ), thư mục `venv/` và các tệp `.log` chạy thử nghiệm; sử dụng `.env.example` và `scripts/reset_data.py` để tái hiện môi trường.
+- Các tệp nhị phân (`.docx`, `.pdf`, `.pptx`, ảnh) không chỉnh sửa đồng thời; thông báo trên nhóm trước khi cập nhật.
