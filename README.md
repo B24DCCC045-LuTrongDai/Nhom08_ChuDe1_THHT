@@ -7,19 +7,19 @@
 
 ## 1. Phân công thành viên
 
-| Thành viên | Họ và tên | Mã sinh viên | Vai trò | Thư mục chính | Sản phẩm chính |
+| Thành viên | Họ và tên | Mã sinh viên | Vai trò | Phạm vi phụ trách | Sản phẩm chính |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| **A** | Lữ Trọng Đại | B24DCCC045 | Hệ thống & Demo | `academic_app/`, `lms_app/`, `data/` | Hai ứng dụng Flask có REST API và 2 CSDL MySQL độc lập, dữ liệu giả lập |
+| **A** | Lữ Trọng Đại | B24DCCC045 | Hệ thống & Demo | `academic_app/`, `lms_app/`, `data/` | Hai ứng dụng Flask có REST API, 2 CSDL MySQL độc lập, dữ liệu giả lập & sơ đồ |
 | **B** | Nguyễn Văn Khoát | B24DCCC166 | Đồng bộ & Kiểm thử | `sync_service/`, `scripts/` | Chương trình đồng bộ, log, script tiện ích, kịch bản & bằng chứng kiểm thử |
-| **C** | Phạm Đức Duy | B24DCCC096 | Báo cáo & Lý thuyết | `docs/`, `README.md` | Báo cáo, sơ đồ kiến trúc & luồng dữ liệu, slide, hướng dẫn chạy lại |
+| **C** | Phạm Đức Duy | B24DCCC096 | Báo cáo & Lý thuyết | Báo cáo nộp riêng, `README.md` | Báo cáo hoàn chỉnh (`.docx`/`.pdf`), tổng hợp sơ đồ, kịch bản & hướng dẫn chạy lại |
 
 ---
 
-## 2. Cấu trúc thư mục dự án
+## 2. Cấu trúc thư mục mã nguồn
 
 ```text
 Nhom08_ChuDe1_THHT/
-├── README.md                         # [C] Hướng dẫn cài đặt, quy ước kỹ thuật & hợp đồng API
+├── README.md                         # [C] Hướng dẫn cài đặt, quy ước kỹ thuật, hợp đồng API & thông tin AI
 ├── requirements.txt                  # [A] Danh sách thư viện Python (Flask, PyMySQL, python-dotenv, requests, pytest)
 ├── .env.example                      # [A] Tệp cấu hình mẫu kết nối MySQL, cổng dịch vụ & tham số đồng bộ
 ├── .env                              # [Local - .gitignore] Tệp cấu hình thực tế trên máy
@@ -46,29 +46,24 @@ Nhom08_ChuDe1_THHT/
 │   ├── sync.py                       # Lõi đồng bộ, gán run_id, xử lý lỗi và xuất báo cáo lượt chạy
 │   └── logs/                         # Thư mục lưu tệp log đồng bộ thực tế (sync_<run_id>.log)
 │
-├── scripts/                          # [B & A] Các script tiện ích khởi chạy, reset và đối chiếu dữ liệu
-│   ├── run_all.bat                   # [A] Khởi động đồng thời Academic (5001) và LMS (5002) trên Windows
-│   ├── run_all.sh                    # [A] Khởi động đồng thời Academic (5001) và LMS (5002) trên Linux/macOS
-│   ├── reset_data.py                 # [B] Đưa 2 CSDL MySQL về trạng thái ban đầu từ data/*.csv
-│   └── show_state.py                 # [B] Truy vấn và in bảng đối chiếu dữ liệu Academic <-> LMS trên console
-│
-└── docs/                             # [C] Báo cáo, sơ đồ thiết kế & tài liệu AI
-    ├── diagrams/                     # File nguồn (draw.io/Mermaid) và ảnh xuất sơ đồ kiến trúc, luồng dữ liệu
-    ├── report/                       # Tệp báo cáo hoàn chỉnh (.docx và .pdf)
-    └── ai_tools.md                   # Tổng hợp ngắn gọn công cụ AI nhóm đã sử dụng
+└── scripts/                          # [B & A] Các script tiện ích khởi chạy, reset và đối chiếu dữ liệu
+    ├── run_all.bat                   # [A] Khởi động đồng thời Academic (5001) và LMS (5002) trên Windows
+    ├── run_all.sh                    # [A] Khởi động đồng thời Academic (5001) và LMS (5002) trên Linux/macOS
+    ├── reset_data.py                 # [B] Đưa 2 CSDL MySQL về trạng thái ban đầu từ data/*.csv
+    └── show_state.py                 # [B] Truy vấn và in bảng đối chiếu dữ liệu Academic <-> LMS trên console
 ```
 
 ---
 
 ## 3. Sản phẩm nộp và vị trí tương ứng
 
-| Yêu cầu của đề bài | Vị trí trong dự án |
+| Yêu cầu của đề bài | Vị trí lưu trữ / nộp bài |
 | :--- | :--- |
-| Báo cáo (mô tả bài toán, cơ sở lý thuyết, kiến trúc, luồng dữ liệu) | `docs/report/`, `docs/diagrams/` |
-| Mã nguồn, tệp cấu hình, dữ liệu giả lập | `academic_app/`, `lms_app/`, `sync_service/`, `data/`, `.env.example` |
-| Hướng dẫn cài đặt và chạy lại demo | Mục 4 của `README.md` này |
-| Bằng chứng kiểm thử và nhận xét kết quả | phần kết quả trong báo cáo |
-| Nêu ngắn gọn các công cụ AI đã sử dụng | `docs/ai_tools.md` |
+| Báo cáo (mô tả bài toán, cơ sở lý thuyết, kiến trúc, luồng dữ liệu) | Tệp báo cáo hoàn chỉnh (`.docx` / `.pdf`) nộp tại đường dẫn báo cáo riêng |
+| Mã nguồn, tệp cấu hình, dữ liệu giả lập | Kho mã nguồn GitHub (`academic_app/`, `lms_app/`, `sync_service/`, `scripts/`, `data/`, `.env.example`) |
+| Hướng dẫn cài đặt và chạy lại demo | Mục 4 của `README.md` này và Phụ lục E trong tệp báo cáo |
+| Bằng chứng kiểm thử và nhận xét kết quả | Chương 4, Phụ lục B–D trong tệp báo cáo và các tệp log mẫu tại `sync_service/logs/` |
+| Nêu ngắn gọn các công cụ AI đã sử dụng | Mục 7 của `README.md` này và Phụ lục F trong tệp báo cáo |
 
 ---
 
@@ -167,7 +162,7 @@ python scripts/show_state.py
 | 4 | Dữ liệu không hợp lệ (email sai định dạng, thiếu `student_id` hoặc `full_name`) | Bản ghi lỗi bị từ chối (`REJECTED`) và ghi log; các bản ghi hợp lệ khác vẫn đồng bộ bình thường |
 | 5 | Chạy đồng bộ lần hai liên tiếp khi không có thay đổi nào ở Academic | Toàn bộ 12 bản ghi đều ở trạng thái `SKIPPED`, không tạo lệnh cập nhật thừa |
 
-Chi tiết các bước thực hiện, bảng đối chiếu dữ liệu và ảnh bằng chứng kiểm thử được trình bày đầy đủ trong báo cáo (`docs/report/`), kèm các tệp log chạy thực tế tại `sync_service/logs/`.
+Chi tiết các bước thực hiện, bảng đối chiếu dữ liệu và ảnh bằng chứng kiểm thử được trình bày đầy đủ trong tệp báo cáo nộp riêng (Chương 4 và Phụ lục B–D), kèm các tệp log chạy thực tế tại `sync_service/logs/`.
 
 ---
 
@@ -234,10 +229,21 @@ Chi tiết các bước thực hiện, bảng đối chiếu dữ liệu và ả
 
 ---
 
-## 7. Quy ước làm việc chung (một nhánh `main`)
+## 7. Công cụ AI hỗ trợ trong quá trình thực hiện
+
+Nhóm sử dụng các công cụ AI ở mức độ hỗ trợ tham khảo kỹ thuật, gợi ý mã mẫu và biên tập tài liệu; toàn bộ mã nguồn, dữ liệu thực nghiệm và nội dung báo cáo đều do các thành viên trực tiếp chạy kiểm chứng và chịu trách nhiệm:
+
+| Thành viên | Công cụ AI sử dụng | Mục đích hỗ trợ | Kiểm chứng của thành viên |
+| :--- | :--- | :--- | :--- |
+| **A – Lữ Trọng Đại** (`B24DCCC045`) | **Gemini** | Gợi ý cấu trúc dự án, mã mẫu khởi tạo 2 CSDL MySQL (`init_db.py`), xây dựng 6 endpoint REST API bằng Flask (`academic_app`, `lms_app`), tạo dữ liệu giả lập 12 sinh viên và vẽ sơ đồ kiến trúc/luồng dữ liệu. | Trực tiếp chạy kiểm thử toàn bộ 6 endpoint API, kiểm tra schema/dữ liệu trên phpMyAdmin và xác nhận tính độc lập giữa `academic_db` và `lms_db`. |
+| **B – Nguyễn Văn Khoát** (`B24DCCC166`) | **Antigravity** | Hỗ trợ gợi ý cấu trúc dịch vụ trung gian `sync_service/` (`config.py`, `validators.py`, `sync.py`), cơ chế retry/ghi log và các script đối chiếu/reset dữ liệu (`reset_data.py`, `show_state.py`). | Tự chạy thực nghiệm toàn bộ 5 kịch bản đồng bộ, kiểm tra mã `run_id`, log thực tế và thực hiện các bộ kiểm thử API/unit test. |
+| **C – Phạm Đức Duy** (`B24DCCC096`) | **ChatGPT** | Hỗ trợ rà soát bố cục báo cáo, chuẩn hóa thuật ngữ tích hợp hệ thống, biên tập hướng dẫn cài đặt và tổng hợp nội dung tài liệu kỹ thuật. | Đối chiếu toàn bộ nội dung báo cáo với mã nguồn thực tế, số liệu log và ảnh chụp minh chứng của nhóm trước khi xuất bản nộp bài. |
+
+---
+
+## 8. Quy ước làm việc chung (một nhánh `main`)
 
 - Chỉ tạo và sửa tệp trong phạm vi thư mục mình phụ trách; trường hợp cần sửa thư mục của thành viên khác phải thông báo trước trên nhóm.
 - **Luôn chạy `git pull --rebase origin main` trước khi bắt đầu làm việc và trước khi `git push`.**
 - Chia nhỏ commit, đặt thông điệp rõ ràng kèm tiền tố người thực hiện, ví dụ: `[A] them API PUT sinh vien Academic`.
 - Tuyệt đối không commit tệp `.env` (chứa cấu hình/mật khẩu cục bộ), thư mục `venv/` và các tệp `.log` chạy thử nghiệm; sử dụng `.env.example` và `scripts/reset_data.py` để tái hiện môi trường.
-- Các tệp nhị phân (`.docx`, `.pdf`, `.pptx`, ảnh) không chỉnh sửa đồng thời; thông báo trên nhóm trước khi cập nhật.
