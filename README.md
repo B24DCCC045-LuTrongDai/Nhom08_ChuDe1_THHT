@@ -9,7 +9,7 @@
 
 | Thành viên | Họ và tên | Mã sinh viên | Vai trò | Phạm vi phụ trách | Sản phẩm chính |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| **A** | Lữ Trọng Đại | B24DCCC045 | Hệ thống & Demo | `academic_app/`, `lms_app/`, `data/` | Hai ứng dụng Flask có REST API, 2 CSDL MySQL độc lập, dữ liệu giả lập & sơ đồ |
+| **A** | Lữ Trọng Đại | B24DCCC045 | Hệ thống & Demo | `academic_app/`, `lms_app/`, `data/` | Hai ứng dụng Flask có REST API, 2 CSDL MySQL độc lập, dữ liệu giả lập |
 | **B** | Nguyễn Văn Khoát | B24DCCC166 | Đồng bộ & Kiểm thử | `sync_service/`, `scripts/` | Chương trình đồng bộ, log, script tiện ích, kịch bản & bằng chứng kiểm thử |
 | **C** | Phạm Đức Duy | B24DCCC096 | Báo cáo & Lý thuyết | Báo cáo nộp riêng, `README.md` | Báo cáo hoàn chỉnh (`.docx`/`.pdf`), tổng hợp sơ đồ, kịch bản & hướng dẫn chạy lại |
 
@@ -235,7 +235,7 @@ Nhóm sử dụng các công cụ AI ở mức độ hỗ trợ tham khảo kỹ
 
 | Thành viên | Công cụ AI sử dụng | Mục đích hỗ trợ | Kiểm chứng của thành viên |
 | :--- | :--- | :--- | :--- |
-| **A – Lữ Trọng Đại** (`B24DCCC045`) | **Gemini** | Gợi ý cấu trúc dự án, mã mẫu khởi tạo 2 CSDL MySQL (`init_db.py`), xây dựng 6 endpoint REST API bằng Flask (`academic_app`, `lms_app`), tạo dữ liệu giả lập 12 sinh viên và vẽ sơ đồ kiến trúc/luồng dữ liệu. | Trực tiếp chạy kiểm thử toàn bộ 6 endpoint API, kiểm tra schema/dữ liệu trên phpMyAdmin và xác nhận tính độc lập giữa `academic_db` và `lms_db`. |
+| **A – Lữ Trọng Đại** (`B24DCCC045`) | **Gemini** | Gợi ý cấu trúc dự án, mã mẫu khởi tạo 2 CSDL MySQL (`init_db.py`), xây dựng 6 endpoint REST API bằng Flask (`academic_app`, `lms_app`), tạo dữ liệu giả lập 12 sinh viên. | Trực tiếp chạy kiểm thử toàn bộ 6 endpoint API, kiểm tra schema/dữ liệu trên phpMyAdmin và xác nhận tính độc lập giữa `academic_db` và `lms_db`. |
 | **B – Nguyễn Văn Khoát** (`B24DCCC166`) | **Antigravity** | Hỗ trợ gợi ý cấu trúc dịch vụ trung gian `sync_service/` (`config.py`, `validators.py`, `sync.py`), cơ chế retry/ghi log và các script đối chiếu/reset dữ liệu (`reset_data.py`, `show_state.py`). | Tự chạy thực nghiệm toàn bộ 5 kịch bản đồng bộ, kiểm tra mã `run_id`, log thực tế và thực hiện các bộ kiểm thử API/unit test. |
 | **C – Phạm Đức Duy** (`B24DCCC096`) | **ChatGPT** | Hỗ trợ rà soát bố cục báo cáo, chuẩn hóa thuật ngữ tích hợp hệ thống, biên tập hướng dẫn cài đặt và tổng hợp nội dung tài liệu kỹ thuật. | Đối chiếu toàn bộ nội dung báo cáo với mã nguồn thực tế, số liệu log và ảnh chụp minh chứng của nhóm trước khi xuất bản nộp bài. |
 

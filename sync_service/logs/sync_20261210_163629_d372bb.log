@@ -1,0 +1,14 @@
+2026-12-10 16:36:29 | 20261210_163629_d372bb | SV001 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:29 | 20261210_163629_d372bb | SV002 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:29 | 20261210_163629_d372bb | SV003 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:29 | 20261210_163629_d372bb | SV004 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:29 | 20261210_163629_d372bb | SV005 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:29 | 20261210_163629_d372bb | SV006 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:29 | 20261210_163629_d372bb | SV007 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:29 | 20261210_163629_d372bb | SV008 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:29 | 20261210_163629_d372bb | SV009 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:29 | 20261210_163629_d372bb | SV010 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:29 | 20261210_163629_d372bb | SV011 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:29 | 20261210_163629_d372bb | SV012 | email | thao.lt -> N/A | REJECTED | email 'thao.lt' khong dung dinh dang chuan
+-----------------------------------------------------------------------------------------------------------------------------------------
+SUMMARY | run_id=20261210_163629_d372bb | TOTAL=12 | SUCCESS=0 | FAILED=0 | SKIPPED=11 | REJECTED=1 | log=sync_20261210_163629_d372bb.log

@@ -1,0 +1,14 @@
+2026-12-10 16:36:57 | 20261210_163657_7333b4 | SV001 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:57 | 20261210_163657_7333b4 | SV002 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:57 | 20261210_163657_7333b4 | SV003 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:57 | 20261210_163657_7333b4 | SV004 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:57 | 20261210_163657_7333b4 | SV005 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:58 | 20261210_163657_7333b4 | SV006 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:58 | 20261210_163657_7333b4 | SV007 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:58 | 20261210_163657_7333b4 | SV008 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:58 | 20261210_163657_7333b4 | SV009 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:58 | 20261210_163657_7333b4 | SV010 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:58 | 20261210_163657_7333b4 | SV011 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 16:36:58 | 20261210_163657_7333b4 | SV012 | email | thao.lt@edu.vn -> thao.lee@edu.vn | SUCCESS | Cap nhat truong email thanh cong (PUT /students/SV012)
+-----------------------------------------------------------------------------------------------------------------------------------------
+SUMMARY | run_id=20261210_163657_7333b4 | TOTAL=12 | SUCCESS=1 | FAILED=0 | SKIPPED=11 | REJECTED=0 | log=sync_20261210_163657_7333b4.log

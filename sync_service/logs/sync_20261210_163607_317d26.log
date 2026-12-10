@@ -1,0 +1,3 @@
+2026-12-10 16:36:14 | 20261210_163607_317d26 | SYSTEM | GET /students | - -> - | FAILED | Khong the ket noi Academic (http://127.0.0.1:5001/students) sau 3 lan thu: ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /students (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+---------------------------------------------------------------------------------------------------------------------------------------
+SUMMARY | run_id=20261210_163607_317d26 | TOTAL=1 | SUCCESS=0 | FAILED=1 | SKIPPED=0 | REJECTED=0 | log=sync_20261210_163607_317d26.log

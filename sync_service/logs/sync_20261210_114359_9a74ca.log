@@ -1,0 +1,14 @@
+2026-12-10 11:43:59 | 20261210_114359_9a74ca | SV001 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 11:43:59 | 20261210_114359_9a74ca | SV002 | email | binh.tt@edu.vn -> binh.tt.new@edu.vn | SUCCESS | Cap nhat truong email thanh cong (PUT /students/SV002)
+2026-12-10 11:43:59 | 20261210_114359_9a74ca | SV003 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 11:43:59 | 20261210_114359_9a74ca | SV004 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 11:43:59 | 20261210_114359_9a74ca | SV005 | email | dat.hq@edu.vn -> dat.hq2026@edu.vn | SUCCESS | Cap nhat truong email thanh cong (PUT /students/SV005)
+2026-12-10 11:43:59 | 20261210_114359_9a74ca | SV006 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 11:43:59 | 20261210_114359_9a74ca | SV007 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 11:43:59 | 20261210_114359_9a74ca | SV008 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 11:43:59 | 20261210_114359_9a74ca | SV009 | email | minh.dq@edu.vn -> minh.dq.it@edu.vn | SUCCESS | Cap nhat truong email thanh cong (PUT /students/SV009)
+2026-12-10 11:43:59 | 20261210_114359_9a74ca | SV010 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 11:43:59 | 20261210_114359_9a74ca | SV011 | full_name,email,class_name | - -> - | SKIPPED | no changes
+2026-12-10 11:43:59 | 20261210_114359_9a74ca | SV012 | INSERT | None -> (full_name=Ly Thanh Thao, email=thao.lt@edu.vn, class_name=D24CQCN04) | SUCCESS | INSERT sinh vien moi thanh cong (POST /students)
+----------------------------------------------------------------------------------------------------------------------------------------
+SUMMARY | run_id=20261210_114359_9a74ca | TOTAL=12 | SUCCESS=4 | FAILED=0 | SKIPPED=8 | REJECTED=0 | log=sync_20261210_114359_9a74ca.log
